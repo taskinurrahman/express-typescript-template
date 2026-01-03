@@ -1,27 +1,18 @@
-import { Router } from 'express';
-import { UserController } from '../controllers/user.controller.js';
+import {Router} from 'express';
+import UserController from '../controllers/user.controller.ts';
 const router = Router();
-import { apiResourceRoute } from '../utils/resourceRoute.js';
+// import {apiResourceRoute} from '../utils/resourceRoute.js';
+// import UserController from "../controllers/user.controller.ts";
 // ==================== General Routes ====================
 
-router.get('/health', (req, res) => {
-  res.json({
-    success: true,
-    message: 'API is healthy',
-    timestamp: new Date().toISOString()
-  });
+router.get('/', (req, res) => {
+    res.json({
+        success: true,
+        message: 'API is healthy',
+        timestamp: new Date().toISOString()
+    });
 });
 
-router.get('/info', (req, res) => {
-  res.json({
-    success: true,
-    data: {
-      name: 'Express TypeScript Template',
-      version: '1.0.0',
-      description: 'Express + TypeScript + TypeORM + JWT Authentication'
-    }
-  });
-});
 
 // ==================== Auth Routes ====================
 
@@ -32,16 +23,17 @@ router.get('/info', (req, res) => {
 // ==================== User Routes ====================
 
 // Custom routes WITHOUT :id parameter (must come BEFORE resource routes)
-router.get('/users/profile', UserController.profile);
+// router.get('/users/profile', UserController.profile);
 
 // Resource routes - automatic CRUD (GET, POST, PUT, DELETE)
-apiResourceRoute(router, '/users', UserController);
+router.get('/users',UserController.getAllUsers);
+// router.post('/users', UserController.createUser);
 
 // Custom routes WITH :id parameter (must come AFTER resource routes)
-router.post('/users/:id/change-password', UserController.changePassword);
-router.get('/users/:id/orders', UserController.getUserOrders);
-router.post('/users/:id/activate', UserController.activate);
-router.post('/users/:id/deactivate', UserController.deactivate);
+// router.post('/users/:id/change-password', UserController.changePassword);
+// router.get('/users/:id/orders', UserController.getUserOrders);
+// router.post('/users/:id/activate', UserController.activate);
+// router.post('/users/:id/deactivate', UserController.deactivate);
 
 // ==================== Future Resources ====================
 

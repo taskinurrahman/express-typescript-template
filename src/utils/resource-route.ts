@@ -65,10 +65,10 @@ export const resource = (
  * @param options - Configuration options
  */
 export const apiResourceRoute = (
-  router: Router,
-  path: string,
-  controller: ResourceController,
-  options?: ResourceOptions
+    router: Router,
+    path: string,
+    controller: ResourceController,
+    options?: ResourceOptions
 ): void => {
   router.use(path, resource(controller, options));
 };
